@@ -1,0 +1,244 @@
+/* Routescape — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background: #edf1f0; /* Page ground and the surround of the map canvas. Body copy in `foreground` and `muted-foreground` reads on it. */
+  --foreground: #0e1b2b; /* Default text and icon colour on `background`, `card`, `popover`, `secondary`, `muted`, `accent` and on `glass-strong`. */
+  --card: #ffffff; /* Solid surface for sheets, settings panels and fields where no map shows through. Text in `card-foreground`. */
+  --card-foreground: #0e1b2b; /* Text on `card`. */
+  --popover: #ffffff; /* Menus, selects, date pickers and tooltips (shadcn popover). Text in `popover-foreground`. */
+  --popover-foreground: #0e1b2b; /* Text on `popover`. */
+  --primary: #0e1b2b; /* Default button fill and the on state of switches. Ink in light, paper in dark. Label in `primary-foreground`. */
+  --primary-foreground: #ffffff; /* Text and icons on `primary`. */
+  --secondary: #e1e9e8; /* Quiet button fill and selected-row fill. Text in `secondary-foreground`. */
+  --secondary-foreground: #0e1b2b; /* Text on `secondary`. */
+  --muted: #e8eeee; /* Subtle fills: badges, skeletons, disabled fields. Text in `foreground` or `muted-foreground`. */
+  --muted-foreground: #3f4f5f; /* Secondary text, helper copy and placeholders on `background`, `card`, `muted` and `glass-strong`. */
+  --accent: #d9e4e3; /* Hover and keyboard-focus fill for ghost buttons, menu items and rows. Text in `accent-foreground`. */
+  --accent-foreground: #0e1b2b; /* Text on `accent`. */
+  --destructive: #ba2b19; /* Errors, remove actions and invalid field borders. As text it reads on `card`, `muted` and `background`; as a fill it takes `destructive-foreground`. */
+  --destructive-foreground: #ffffff; /* Text on a `destructive` fill. */
+  --border: #0e1b2b1f; /* Decorative hairlines between sections and around cards. Never the only edge of a control: controls use `input`. */
+  --input: #758594; /* Border of every field, switch track and outlined button. 3:1 or better on `card`, `background` and `glass-strong` in both themes. */
+  --ring: #0e1b2b; /* Focus ring: 2px solid with a 2px offset on every focusable element. 3:1 or better on all surfaces in both themes. */
+  --brand: #c6f25b; /* Signature lime. Fills: the primary accent button, the destination marker, the logo path, selection highlights. Pair with `brand-foreground`. Never as text or a lone icon on light surfaces. */
+  --brand-foreground: #0e1b2b; /* Text and icons on a `brand` fill. */
+  --brand-ink: #3a6200; /* Brand colour for text, links and thin icons: dark green on light surfaces, lime on dark ones. Reads on `background`, `card` and `muted`. */
+  --brand-deep: #0c2233; /* Deep-sea blue for hero tiles, the logo tile and large brand blocks. Lifted in dark so it stays distinct from `background`. White text on it. */
+  --glass: #ffffffb8; /* Liquid-glass fill for floating panels above the map. Always with `glass-blur`, `glass-saturate` and `glass-border`. Text in `foreground` or `muted-foreground`. */
+  --glass-strong: #ffffffe0; /* Denser glass for fields, segmented controls and menus that sit on a glass panel or directly on the map. Text in `foreground`. */
+  --glass-border: #ffffffcc; /* 1px inner highlight on every glass edge. Decorative. */
+  --glass-sheen: #ffffff66; /* Specular sweep painted from the top-left corner of glass at 135 degrees, fading to transparent by 42%. */
+  --glass-tint: #0e1b2b0d; /* Hover and pressed overlay on glass rows and glass buttons. */
+  --mode-car: #c2410c; /* Car routes, chips and icons. Orange. Route line: solid. Label in `mode-foreground`. */
+  --mode-train: #1f5fd6; /* Train routes, chips and icons. Blue. Route line: solid with a light rail centre. Label in `mode-foreground`. */
+  --mode-bus: #b4237a; /* Bus routes, chips and icons. Magenta. Route line: solid, like car; colour, icon and label tell them apart. Label in `mode-foreground`. */
+  --mode-boat: #0a7f8f; /* Boat and ferry routes, chips and icons. Teal. Route line: dots. Label in `mode-foreground`. */
+  --mode-walk: #2f7d32; /* Walking legs, chips and icons. Green. Route line: thin round dots. Label in `mode-foreground`. */
+  --mode-bike: #6d3fd1; /* Cycling routes, chips and icons. Violet. Route line: dash and dot. Label in `mode-foreground`. */
+  --mode-plane: #475569; /* Flights, chips and icons. Slate. Route line: thin long dashes, drawn as an arc. Label in `mode-foreground`. */
+  --mode-foreground: #ffffff; /* Text and icons on any `mode-*` fill. 4.5:1 or better on all seven in both themes. */
+  --success: #0f6b49; /* Success text and icons (always with a word or check icon) on `card`, `muted` and `background`. */
+  --warning: #8a5200; /* Warning text and icons (always with a word or icon) on `card`, `muted` and `background`. */
+  --map-land: #e9eeec; /* Land fill of the map style, and of the placeholder map background. */
+  --map-water: #bfdce6; /* Water fill of the map style. */
+  --map-park: #d3e5cf; /* Parks and green areas in the map style. */
+  --map-road: #ffffff; /* Minor roads in the map style. Major roads use `map-road` with a 1px `border` casing. */
+  --map-label: #4a5a68; /* Place and street labels in the map style, on `map-land`. */
+  --shadow-sm: 0 1px 2px 0 #0e1b2b1a; /* Resting buttons and fields on solid surfaces. */
+  --shadow-glass: 0 12px 32px -8px #0e1b2b3d, inset 0 1px 0 0 #ffffffe6, inset 0 -1px 0 0 #ffffff59; /* Every glass panel: a soft drop plus a lit top edge and a faint bottom edge. */
+  --shadow-pop: 0 24px 56px -16px #0e1b2b52, inset 0 1px 0 0 #fffffff2; /* Menus, selects and dialogs raised above a glass panel. */
+}
+[data-theme="dark"] {
+  --background: #0a1118;
+  --foreground: #eef4f7;
+  --card: #111b24;
+  --card-foreground: #eef4f7;
+  --popover: #16212b;
+  --popover-foreground: #eef4f7;
+  --primary: #eef4f7;
+  --primary-foreground: #0e1b2b;
+  --secondary: #1b2733;
+  --secondary-foreground: #eef4f7;
+  --muted: #18232e;
+  --muted-foreground: #a9bac7;
+  --accent: #223140;
+  --accent-foreground: #eef4f7;
+  --destructive: #ff7a66;
+  --destructive-foreground: #1a0a07;
+  --border: #ffffff1f;
+  --input: #6b7f90;
+  --ring: #c6f25b;
+  --brand-ink: #c6f25b;
+  --brand-deep: #1a4a66;
+  --glass: #101a24b3;
+  --glass-strong: #111b24e6;
+  --glass-border: #ffffff2e;
+  --glass-sheen: #ffffff1a;
+  --glass-tint: #ffffff14;
+  --mode-car: #ff8a4c;
+  --mode-train: #6aa3ff;
+  --mode-bus: #ff6fb5;
+  --mode-boat: #3dd6d0;
+  --mode-walk: #6fd37f;
+  --mode-bike: #b49cff;
+  --mode-plane: #c5d1dd;
+  --mode-foreground: #0a1118;
+  --success: #4ade9f;
+  --warning: #ffc24d;
+  --map-land: #0f1923;
+  --map-water: #0a2433;
+  --map-park: #112620;
+  --map-road: #1b2a37;
+  --map-label: #8fa3b3;
+  --shadow-sm: 0 1px 2px 0 #00000066;
+  --shadow-glass: 0 16px 40px -10px #000000a6, inset 0 1px 0 0 #ffffff33, inset 0 -1px 0 0 #ffffff0f;
+  --shadow-pop: 0 28px 60px -16px #000000cc, inset 0 1px 0 0 #ffffff40;
+}
+:root {
+  --space-1: 4px; /* Icon-to-text gaps inside chips. */
+  --space-2: 8px; /* Gaps between controls in a row; padding inside small controls. */
+  --space-3: 12px; /* Padding of list rows; gap between a label and its field. */
+  --space-4: 16px; /* Default padding of a compact glass panel; gap between stacked fields. */
+  --space-5: 20px; /* Padding of a regular glass panel. */
+  --space-6: 24px; /* Padding of a roomy panel; gap between panels. */
+  --space-8: 32px; /* Gap between page sections. */
+  --space-10: 40px; /* Outer margin of floating panels on desktop. */
+  --space-12: 48px; /* Hero spacing. */
+  --space-16: 64px; /* Largest layout gap. */
+  --radius-sm: 8px; /* Small marks, tooltips, focus-ring corners on tiny controls. */
+  --radius-md: 12px; /* Buttons, menu items and inner tiles. */
+  --radius-lg: 16px; /* Fields and selects (the field rule: 16px). */
+  --radius-xl: 24px; /* Glass panels and cards (the container rule: 24px). */
+  --radius-2xl: 32px; /* Sheets, hero tiles, the logo tile. */
+  --radius-pill: 9999px; /* Chips, badges, segmented controls and switches (the chip rule: pill). */
+  --glass-blur: 24px; /* Blur radius of regular glass panels. */
+  --glass-blur-strong: 40px; /* Blur radius of sheets and dialogs. */
+  --glass-saturate: 180%; /* Saturation boost applied after the blur so map colour glows through. */
+  --z-map: 0; /* The map canvas. */
+  --z-panel: 10; /* Floating glass panels. */
+  --z-popover: 30; /* Menus, selects, tooltips. */
+  --z-toast: 50; /* Toasts and blocking notices. */
+  --control-sm: 36px; /* Height of small buttons and segmented options. */
+  --control-md: 44px; /* Default height of buttons, fields and segmented controls. Meets the 44px touch target. */
+  --control-lg: 52px; /* Primary call-to-action height on mobile. */
+  --font-display: "Sansation", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Sansation", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-display-xl: 700 56px/58px var(--font-display); /* Hero titles and empty states. One per screen. */
+  --text-display-lg: 700 40px/44px var(--font-display); /* Screen titles. */
+  --text-heading-lg: 700 28px/34px var(--font-display); /* Panel titles. */
+  --text-heading-md: 700 20px/26px var(--font-display); /* Card titles and route names. */
+  --text-heading-sm: 700 16px/22px var(--font-sans); /* Stop names and list titles. */
+  --text-body-lg: 400 17px/26px var(--font-sans); /* Intro copy. */
+  --text-body: 400 15px/22px var(--font-sans); /* Default UI text and field values. */
+  --text-body-sm: 400 13px/18px var(--font-sans); /* Helper text and secondary lines. */
+  --text-label: 700 13px/16px var(--font-sans); /* Field labels, chips and badges. */
+  --text-caption: 400 12px/16px var(--font-sans); /* Timestamps and map attributions. */
+  --text-data-lg: 500 28px/32px var(--font-mono); /* Trip duration in the route summary. */
+  --text-data-md: 500 15px/20px var(--font-mono); /* Distances and leg durations. */
+  --text-data-sm: 500 12px/16px var(--font-mono); /* Clock times in dense lists. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 58px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.heading-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.heading-md {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.heading-sm {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-lg {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.data-md {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.data-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Sansation";
+  src: url("fonts/Sansation-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sansation";
+  src: url("fonts/Sansation-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

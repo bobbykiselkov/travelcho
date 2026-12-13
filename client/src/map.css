@@ -1,0 +1,410 @@
+/* Map markers are plain DOM elements handed to MapLibre, so they are styled here rather
+   than with Tailwind classes in JSX. Every colour is a Routescape token. */
+
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+
+.map-interactive .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: crosshair;
+}
+
+.map-interactive .maplibregl-canvas-container.maplibregl-interactive:active {
+  cursor: grabbing;
+}
+
+/* While recording, the video draws its own attribution. */
+[data-recording] .maplibregl-ctrl-bottom-right {
+  visibility: hidden;
+}
+
+/* Compact attribution: a small glass chip in the corner. */
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: var(--glass-strong);
+  color: var(--muted-foreground);
+  font: var(--text-caption);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--foreground);
+}
+
+[data-theme='dark'] .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+/* ---- Stop markers: a MapMarker pin (start in ink, stops white and numbered, destination in
+   brand) with the place name in a chip above it. The marker is anchored at the pin's tip. ---- */
+
+/* No `position` here: MapLibre positions markers absolutely, which also anchors the label. */
+.stop-marker {
+  width: 28px;
+  height: 35px;
+}
+
+.stop-pin {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 4px 5px #00000047);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.22s var(--ease-route),
+    opacity 0.22s var(--ease-route);
+}
+
+.stop-pin-body {
+  stroke: var(--foreground);
+  fill: var(--card);
+}
+.stop-pin-label {
+  fill: var(--foreground);
+  font-family: var(--font-display);
+}
+.stop-marker[data-kind='start'] .stop-pin-body {
+  fill: var(--foreground);
+}
+.stop-marker[data-kind='start'] .stop-pin-label {
+  fill: var(--background);
+}
+.stop-marker[data-kind='end'] .stop-pin-body {
+  fill: var(--brand);
+}
+.stop-marker[data-kind='end'] .stop-pin-label,
+.stop-marker[data-kind='end'] .stop-pin svg svg {
+  fill: var(--brand-foreground);
+  color: var(--brand-foreground);
+}
+
+.stop-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font: var(--text-label);
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--foreground);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease-route);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .stop-label {
+    background: var(--card);
+  }
+}
+
+/* Zoomed far out, names would overlap: show them only for the hovered stop and the next arrival. */
+[data-zoomed-out] .stop-marker .stop-label {
+  opacity: 0;
+}
+
+[data-zoomed-out] .stop-marker:hover .stop-label,
+[data-zoomed-out] .stop-marker[data-state='next'] .stop-label {
+  opacity: 1;
+}
+
+.stop-marker:hover {
+  z-index: 1;
+}
+
+/* During playback: stops not reached yet step back; the next arrival gets a brand halo. */
+.stop-marker[data-state='dim'] .stop-pin {
+  opacity: 0.55;
+  transform: scale(0.86);
+}
+
+.stop-marker[data-state='dim'] .stop-label {
+  opacity: 0;
+}
+
+.stop-marker[data-state='next'] .stop-label {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-foreground);
+}
+
+/* The halo sits behind the pin's round head (centre 14, 14). */
+.stop-marker[data-state='next']::before,
+.stop-marker[data-state='pending']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stop-marker[data-state='next']::before,
+  .stop-marker[data-state='pending']::before {
+    animation: pin-pulse 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+}
+
+@keyframes pin-pulse {
+  50% {
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--brand) 0%, transparent);
+  }
+}
+
+/* ---- The traveller: a little toy vehicle in the leg's colour (art in lib/vehicleArt.ts) ---- */
+
+.vehicle {
+  --c: var(--vehicle-color, var(--primary));
+  --ink: var(--foreground);
+  width: 64px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.vehicle-glyph {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 1;
+}
+
+/* Bubble behind the vehicle icon, in the leg's colour. It sits on .vehicle, not the glyph,
+   so it bounces with the vehicle but doesn't turn when the glyph rotates or mirrors. */
+.vehicle::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid var(--mode-foreground);
+  box-shadow: var(--shadow-glass);
+}
+.vehicle-icon {
+  display: grid;
+  place-items: center;
+  color: var(--mode-foreground);
+}
+
+.vehicle-art {
+  overflow: visible;
+  /* A thin white halo keeps the vehicle readable over busy map detail. */
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+.vehicle-art * {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.vehicle-art :is(defs, defs *) { stroke: none; }
+.vehicle-art .outline { fill: var(--ink); stroke-width: 2.2; }
+.vehicle-art .face { stroke-width: 0.5; }
+.vehicle-art .near { stroke-width: 1.1; }
+.vehicle-art .glass { stroke-width: 0.9; }
+.vehicle-art .seam { fill: none; stroke-width: 1.1; opacity: 0.7; }
+.vehicle-art .shine { fill: none; stroke: #fff; stroke-width: 1.5; opacity: 0.55; }
+.vehicle-art .lamp { fill: #ffe066; stroke-width: 0.8; }
+.vehicle-art .tail { fill: #ff6b6b; stroke-width: 0.8; }
+.vehicle-art :is(.tyre, .tyre-back) { fill: var(--ink); }
+.vehicle-art .tread { fill: #4a4080; }
+.vehicle-art .wheel-far { opacity: 0.85; }
+.vehicle-art .wheel-far .tyre { fill: #3a3166; }
+.vehicle-art .hub { fill: #e8e4f5; stroke-width: 0.8; }
+.vehicle-art .spoke { fill: none; stroke: #a49cc4; stroke-width: 1.1; }
+.vehicle-art .mast { fill: none; stroke-width: 1.2; }
+.vehicle-art .skirt { fill: color-mix(in oklch, var(--c) 55%, #000); stroke-width: 1.2; }
+.vehicle-art .rail { fill: #fff; stroke-width: 0.9; }
+.vehicle-art .v-wave { fill: none; stroke: #fff; stroke-width: 2; opacity: 0.85; }
+.vehicle-art .v-smoke { fill: #fff; stroke: none; opacity: 0; }
+.vehicle-art .ring { fill: rgb(255 255 255 / 0.4); stroke-width: 2.6; }
+.vehicle-art .ring-back { fill: none; stroke: #5e5590; stroke-width: 2.4; }
+.vehicle-art .spoke-dark { fill: none; stroke-width: 0.8; opacity: 0.55; }
+.vehicle-art .frame { fill: none; stroke: var(--c); stroke-width: 2.6; }
+.vehicle-art .frame-back { fill: none; stroke: color-mix(in oklch, var(--c) 60%, #000); stroke-width: 2.6; }
+.vehicle-art .hub-dark { fill: var(--ink); }
+.vehicle-art .torso { stroke-width: 1.1; }
+.vehicle-art .head { stroke-width: 1.1; }
+.vehicle-art .helmet { fill: color-mix(in oklch, var(--c) 62%, #000); }
+.vehicle-art .hair { fill: #5b3a24; }
+.vehicle-art .shoe { fill: var(--ink); }
+.vehicle-art .limb { fill: none; stroke-width: 3.2; }
+.vehicle-art .limb-near { stroke: #3d3470; }
+.vehicle-art .limb-far { stroke: #6a619c; }
+.vehicle-art .skin { stroke: #e9b88c; stroke-width: 2.8; }
+.vehicle-art .skin-far { stroke: #c99568; stroke-width: 2.8; }
+.vehicle-art .wing-low { fill: color-mix(in oklch, var(--c) 80%, #000); }
+.vehicle-art .wing-edge { fill: color-mix(in oklch, var(--c) 45%, #000); }
+.vehicle-art .engine { stroke-width: 0.9; }
+.vehicle-art .fuselage { stroke-width: 1.2; }
+.vehicle-art .fin { fill: color-mix(in oklch, var(--c) 40%, #fff); stroke-width: 0.9; }
+
+/* Animated parts rotate about their own centre, limbs about the hip or shoulder. */
+.vehicle-art :is(.v-wheel, .v-crank, .v-smoke) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vehicle-art :is(.v-leg, .v-arm, .v-body) {
+  transform-box: view-box;
+}
+.vehicle-art .v-body { transform-origin: 32px 40px; }
+.vehicle-anchor[data-mode='bike'] .v-leg { transform-origin: 28px 21px; }
+.vehicle-anchor[data-mode='walk'] .v-leg-near { transform-origin: 32px 27px; }
+.vehicle-anchor[data-mode='walk'] .v-arm-near { transform-origin: 33px 13.5px; }
+/* Far limbs sit 0.4 × the depth vector (6, −5) further back; see walk() in vehicleArt.ts. */
+.vehicle-anchor[data-mode='walk'] .v-leg-far { transform-origin: 34.4px 25px; }
+.vehicle-anchor[data-mode='walk'] .v-arm-far { transform-origin: 35.4px 11.5px; }
+
+/* The vehicle bounces inside its anchor: MapLibre moves the anchor, CSS moves the vehicle.
+   No `position` here: MapLibre positions markers absolutely. */
+.vehicle-anchor {
+  width: 64px;
+  height: 48px;
+}
+.vehicle-anchor .vehicle {
+  transform-origin: 50% 100%;
+  /* Planes take off and land: bigger the higher they fly (--altitude, 0–1, set by the animator).
+     The `scale` property composes with the bounce keyframes' `transform`. */
+  scale: calc(1 + 0.6 * var(--altitude, 0));
+}
+/* A plane flies over its path: it grows and bobs about its centre, which sits on the route. */
+.vehicle-anchor[data-mode='plane'] .vehicle {
+  transform-origin: 50% 50%;
+}
+.vehicle-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 52px;
+  height: 10px;
+  /* Centred under the whole solid, near side and far side, not just the near outline. */
+  margin-left: -23px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--foreground) 40%, transparent), transparent);
+  /* The higher the plane, the smaller and fainter its shadow on the ground. */
+  scale: calc(1 - 0.35 * var(--altitude, 0));
+  opacity: calc(1 - 0.5 * var(--altitude, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vehicle-anchor[data-motion='drive'] .vehicle {
+    animation: vehicle-drive 0.5s ease-in-out infinite;
+  }
+  .vehicle-anchor[data-motion='drive'][data-mode='walk'] .vehicle {
+    animation-duration: 0.3s;
+  }
+  .vehicle-anchor[data-motion='float'] .vehicle {
+    animation: vehicle-float 1.6s ease-in-out infinite;
+  }
+  .vehicle-anchor[data-motion='float'] .vehicle-shadow {
+    animation: vehicle-float-shadow 1.6s ease-in-out infinite;
+  }
+  .vehicle-anchor[data-motion='rock'] .vehicle {
+    animation: vehicle-rock 1.3s ease-in-out infinite;
+  }
+  .vehicle-anchor[data-motion='land'] .vehicle {
+    animation: vehicle-land 0.6s both;
+  }
+  .vehicle-anchor[data-motion='land'] .vehicle-shadow {
+    animation: vehicle-land-shadow 0.6s both;
+  }
+
+  /* Moving parts, only while travelling. */
+  .vehicle-anchor:is([data-motion='drive'], [data-motion='rock']) .v-wheel {
+    animation: part-spin 0.45s linear infinite;
+  }
+  .vehicle-anchor[data-mode='bike'][data-motion='drive'] .v-wheel { animation-duration: 0.7s; }
+  .vehicle-anchor[data-motion='drive'] .v-crank { animation: part-spin 0.9s linear infinite; }
+  .vehicle-anchor[data-motion='drive'] .v-body { animation: part-jiggle 0.26s ease-in-out infinite alternate; }
+  .vehicle-anchor[data-mode='bike'][data-motion='drive'] .v-leg-near { animation: part-pedal 0.9s ease-in-out infinite; }
+  .vehicle-anchor[data-mode='bike'][data-motion='drive'] .v-leg-far { animation: part-pedal 0.9s ease-in-out -0.45s infinite; }
+  .vehicle-anchor[data-mode='walk'][data-motion='drive'] :is(.v-leg-near, .v-arm-far) { animation: part-swing 0.6s ease-in-out infinite; }
+  .vehicle-anchor[data-mode='walk'][data-motion='drive'] :is(.v-leg-far, .v-arm-near) { animation: part-swing 0.6s ease-in-out -0.3s infinite; }
+  .vehicle-anchor[data-mode='walk'] .v-body { animation: none; }
+  .vehicle-anchor[data-motion='rock'] .v-wave { animation: part-wave 1s linear infinite; }
+  .vehicle-anchor[data-motion='rock'] .v-smoke { animation: part-smoke 1.8s ease-out infinite; }
+  .vehicle-anchor[data-motion='rock'] .v-smoke + .v-smoke { animation-delay: -0.9s; }
+  /* The plane banks gently from side to side. */
+  .vehicle-anchor[data-motion='float'] .vehicle-art { animation: part-bank 2.4s ease-in-out infinite; }
+
+  .vehicle-anchor[data-paused] * {
+    animation-play-state: paused;
+  }
+}
+
+/* A light, bumpy ride: bob and a touch of tilt. */
+@keyframes vehicle-drive {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-2.5px) rotate(1.2deg); }
+}
+@keyframes vehicle-float {
+  0%, 100% { transform: translateY(1.5px) rotate(-3deg); }
+  50% { transform: translateY(-1.5px) rotate(3deg); }
+}
+@keyframes vehicle-float-shadow {
+  0%, 100% { transform: scale(0.65); opacity: 0.5; }
+  50% { transform: scale(0.5); opacity: 0.35; }
+}
+@keyframes vehicle-rock {
+  0%, 100% { transform: translateY(0) rotate(-7deg); }
+  50% { transform: translateY(-4px) rotate(7deg); }
+}
+/* Touch down: squash flat, spring up a little, settle. */
+@keyframes vehicle-land {
+  0% { transform: translateY(-10px) scale(0.94, 1.08); animation-timing-function: ease-in; }
+  25% { transform: translateY(0) scale(1.25, 0.75); animation-timing-function: ease-out; }
+  50% { transform: translateY(-5px) scale(0.95, 1.06); animation-timing-function: ease-in; }
+  72% { transform: translateY(0) scale(1.07, 0.94); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes vehicle-land-shadow {
+  0% { transform: scale(0.75); opacity: 0.6; }
+  25% { transform: scale(1.2); opacity: 1; }
+  50% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes part-spin {
+  to { transform: rotate(1turn); }
+}
+/* The body rides its suspension, a beat faster than the bob. */
+@keyframes part-jiggle {
+  from { transform: translateY(0) rotate(0); }
+  to { transform: translateY(-1px) rotate(-1.5deg); }
+}
+@keyframes part-pedal {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes part-swing {
+  0%, 100% { transform: rotate(-24deg); }
+  50% { transform: rotate(24deg); }
+}
+@keyframes part-wave {
+  to { transform: translateX(-8px); }
+}
+@keyframes part-smoke {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-7px, -9px) scale(1.5); opacity: 0; }
+}
+@keyframes part-bank {
+  0%, 100% { transform: perspective(160px) rotateX(-18deg); }
+  50% { transform: perspective(160px) rotateX(18deg); }
+}
+
+/* Space around the globe: a soft daytime sky in light, to match the storybook map; the page ground in dark. */
+.map-sky {
+  background: radial-gradient(ellipse 70% 80% at 62% 50%, #e6f7ff 0%, #b9e6ff 55%, #8fd3fb 100%);
+}
+[data-theme='dark'] .map-sky {
+  background: var(--background);
+}
