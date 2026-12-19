@@ -12,8 +12,8 @@ import {
 } from '@/components/ui/dialog';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Icon } from '@/components/routescape/Icon';
-import { ModeSelector } from '@/components/routescape/Mode';
+import { Icon } from '@/components/travelcho/Icon';
+import { ModeSelector } from '@/components/travelcho/Mode';
 import { reverseGeocode } from '@/lib/api';
 import { TRANSPORT } from '@/lib/transport';
 import type { TransportMode } from '@/lib/types';

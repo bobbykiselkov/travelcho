@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 export type Theme = 'light' | 'dark';
 
 /** Light is the default; dark is an opt-in kept across visits. index.html applies it before first paint. */
-export const THEME_KEY = 'routescape:theme';
+export const THEME_KEY = 'travelcho:theme';
 
 const BACKGROUND: Record<Theme, string> = { light: '#edf1f0', dark: '#0a1118' };
 

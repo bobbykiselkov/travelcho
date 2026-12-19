@@ -6,11 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#edf1f0" />
     <meta name="description" content="Draw every leg of a journey as one clear line on a map, then watch it play." />
-    <title>Routescape</title>
+    <title>Travelcho</title>
     <!-- Light by default; dark if the user chose it (see src/lib/theme.ts). Set before first paint. -->
     <script>
       try {
-        if (localStorage.getItem('routescape:theme') === 'dark') {
+        // Carry over a choice saved under the app's old name.
+        if (localStorage.getItem('routescape:theme')) {
+          localStorage.setItem('travelcho:theme', localStorage.getItem('routescape:theme'));
+          localStorage.removeItem('routescape:theme');
+        }
+        if (localStorage.getItem('travelcho:theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
           document.querySelector('meta[name="theme-color"]').content = '#0a1118';
         }

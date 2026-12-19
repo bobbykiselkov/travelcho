@@ -4,15 +4,15 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { MapView } from '@/components/MapView';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { GlassPanel } from '@/components/routescape/GlassPanel';
-import { Icon } from '@/components/routescape/Icon';
+import { GlassPanel } from '@/components/travelcho/GlassPanel';
+import { Icon } from '@/components/travelcho/Icon';
 import { Sidebar } from '@/components/Sidebar';
 import { TransportModal } from '@/components/TransportModal';
 import { TripSummary } from '@/components/TripSummary';
 import { UndoToast } from '@/components/UndoToast';
 import { ShareDialog, ShareLinkFailed } from '@/components/ShareDialog';
 import { StopCard } from '@/components/StoryCards';
-import { ExportDialog, RecordingBar, VideoFailed, VideoReady } from '@/components/VideoExport';
+import { ExportDialog, ExportProgress, VideoFailed, VideoReady } from '@/components/VideoExport';
 import { TripAnimator, type StoryTiming } from '@/lib/animator';
 import { ENABLE_3D } from '@/lib/features';
 import { fitTo, formatDay, unwrapLng } from '@/lib/geo';
@@ -184,7 +184,7 @@ async function decodePhotos(stops: Stop[]): Promise<Map<string, ImageBitmap>> {
 
 type ExportState =
   | { phase: 'choose' }
-  | { phase: 'preparing' | 'recording'; format: VideoFormat }
+  | { phase: 'preparing' | 'recording'; format: VideoFormat; totalMs: number }
   | { phase: 'done'; url: string; fileName: string; ext: string; bytes: number; durationMs: number }
   | { phase: 'failed'; message: string };
 
@@ -372,8 +372,12 @@ export default function App() {
     [map, reset, trip.stops],
   );
 
+  const videoDurationMs = () =>
+    TripAnimator.durationMs(readyLegs(trip.legs), speed, view.depth, storyTiming(trip.stops, view.notes)) + VIDEO_LEAD_MS + OUTRO_HOLD_MS;
+
   const recordVideo = async (format: VideoFormat) => {
     if (!map || !trip.allReady) return;
+    const totalMs = videoDurationMs();
     const run = { cancelled: false, recorder: null as TripRecorder | null };
     exportRun.current = run;
     const f = VIDEO_FORMATS[format];
@@ -383,7 +387,7 @@ export default function App() {
     videoPhotos.current = photos;
     trip.forgetRemoved();
     reset();
-    setExporting({ phase: 'preparing', format });
+    setExporting({ phase: 'preparing', format, totalMs });
     let onVisibility: (() => void) | null = null;
     try {
       // Let the frame lay out, then render at the video's resolution and open on the whole trip.
@@ -400,7 +404,7 @@ export default function App() {
       const recorder = new TripRecorder(map, { format, theme, logo, scene: () => scene.current() });
       run.recorder = recorder;
       recorder.start();
-      setExporting({ phase: 'recording', format });
+      setExporting({ phase: 'recording', format, totalMs });
       // A beat on the whole trip, every stop named, before setting off.
       await wait(VIDEO_LEAD_MS);
       if (run.cancelled) return;
@@ -562,9 +566,10 @@ export default function App() {
           <>
             {/* Nothing on the map is touchable while it records. */}
             <div className="absolute inset-0 z-10" aria-hidden="true" />
-            <RecordingBar
+            <ExportProgress
               preparing={exporting.phase === 'preparing'}
               format={exporting.format}
+              totalMs={exporting.totalMs}
               elapsed={() => exportRun.current?.recorder?.elapsed() ?? 0}
               onCancel={cancelRecording}
             />
@@ -685,7 +690,7 @@ export default function App() {
           <ExportDialog
             view={view}
             speed={speed}
-            durationMs={TripAnimator.durationMs(readyLegs(trip.legs), speed, view.depth, storyTiming(trip.stops, view.notes)) + VIDEO_LEAD_MS + OUTRO_HOLD_MS}
+            durationMs={videoDurationMs()}
             onCancel={closeExport}
             onStart={(format) => void recordVideo(format)}
           />

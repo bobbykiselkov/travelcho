@@ -12,7 +12,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/routescape/Icon';
+import { Icon } from '@/components/travelcho/Icon';
 import { tripDayRange } from '@/lib/story';
 import { TripFileError, readTripFile } from '@/lib/tripFile';
 import type { Trip } from '@/lib/types';

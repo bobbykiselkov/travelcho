@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
  * finishing what it was doing first. Under prefers-reduced-motion they all jump to the end.
  */
 
-/** Routescape's ease (--ease-route), for the Web Animations API. */
+/** Travelcho's ease (--ease-route), for the Web Animations API. */
 export const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
 /**

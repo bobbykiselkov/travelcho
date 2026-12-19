@@ -162,7 +162,7 @@ export function MapView({ stops, legs, playback, interactive, pending, onMapClic
       let entry = live.get(stop.id);
       if (!entry) {
         const el = createStopElement();
-        entry = { el, marker: new Marker({ element: el, anchor: 'bottom' }).setLngLat([stop.lng, stop.lat]).addTo(map) };
+        entry = { el, marker: new Marker({ element: el, anchor: 'bottom', opacityWhenCovered: 0 }).setLngLat([stop.lng, stop.lat]).addTo(map) };
         live.set(stop.id, entry);
       }
       entry.marker.setLngLat([stop.lng, stop.lat]);
@@ -192,7 +192,7 @@ export function MapView({ stops, legs, playback, interactive, pending, onMapClic
       el.dataset.state = 'pending';
       el.dataset.kind = 'end';
       el.innerHTML = pinSvg(iconMarkup('plus', 16, 2.5).replace('<svg ', '<svg x="8" y="8" '));
-      pendingMarker.current = new Marker({ element: el, anchor: 'bottom' });
+      pendingMarker.current = new Marker({ element: el, anchor: 'bottom', opacityWhenCovered: 0 });
     }
     pendingMarker.current.setLngLat([pending.lng, pending.lat]).addTo(map);
   }, [map, pending]);

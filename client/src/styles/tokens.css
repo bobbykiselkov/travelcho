@@ -1,4 +1,4 @@
-/* Routescape — generated from tokens.json */
+/* Travelcho — generated from tokens.json */
 :root, [data-theme="light"] {
   --background: #edf1f0; /* Page ground and the surround of the map canvas. Body copy in `foreground` and `muted-foreground` reads on it. */
   --foreground: #0e1b2b; /* Default text and icon colour on `background`, `card`, `popover`, `secondary`, `muted`, `accent` and on `glass-strong`. */

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Undo2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Kbd } from '@/components/ui/kbd';
-import { GlassPanel } from '@/components/routescape/GlassPanel';
+import { GlassPanel } from '@/components/travelcho/GlassPanel';
 import type { RemovedStop } from '@/lib/useTrip';
 import { cn } from '@/lib/utils';
 

@@ -12,7 +12,7 @@ interface Props {
   style?: React.CSSProperties;
 }
 
-/** A Routescape icon in currentColor. For anything the set lacks, use lucide at stroke 1.75. */
+/** A Travelcho icon in currentColor. For anything the set lacks, use lucide at stroke 1.75. */
 export function Icon({ name, size = 20, strokeWidth = 1.75, title, className, style }: Props) {
   return (
     <svg

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Routescape">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Travelcho">
   <defs>
     <linearGradient id="rm-tile" x1="20" y1="4" x2="108" y2="126" gradientUnits="userSpaceOnUse"><stop stop-color="#1D5472"></stop><stop offset="1" stop-color="#071520"></stop></linearGradient>
     <linearGradient id="rm-sheen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".34"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
@@ -9,9 +9,9 @@
 <rect width="128" height="128" rx="36" fill="url(#rm-tile)"></rect>
 <g clip-path="url(#rm-clip)"><ellipse cx="40" cy="6" rx="78" ry="42" fill="url(#rm-sheen)"></ellipse></g>
 <rect x="1" y="1" width="126" height="126" rx="35" fill="none" stroke="url(#rm-edge)" stroke-width="2"></rect>
-  <path d="M32 75.5 V34 H58 C75 34 84 42 84 51 C84 60 75 68 58 68 H32" fill="none" stroke="url(#rm-line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
-  <path d="M54 68 L90 90" fill="none" stroke="url(#rm-line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
-  <circle cx="32" cy="88" r="12.5" fill="none" stroke="#F4F8FA" stroke-width="4.5"></circle>
-  <circle cx="90" cy="90" r="18" fill="#C6F25B" fill-opacity=".24"></circle>
-  <circle cx="90" cy="90" r="10.5" fill="#C6F25B"></circle>
+  <path d="M45 40 H98" fill="none" stroke="url(#rm-line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M66 40 V90" fill="none" stroke="url(#rm-line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+  <circle cx="30" cy="40" r="12.5" fill="none" stroke="#F4F8FA" stroke-width="4.5"></circle>
+  <circle cx="66" cy="90" r="18" fill="#C6F25B" fill-opacity=".24"></circle>
+  <circle cx="66" cy="90" r="10.5" fill="#C6F25B"></circle>
 </svg>

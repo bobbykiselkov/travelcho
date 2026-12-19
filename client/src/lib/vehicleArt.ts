@@ -2,7 +2,7 @@ import { iconMarkup } from './icons';
 import type { TransportMode } from './types';
 
 /**
- * Markup for the travelling vehicle: the mode's Routescape icon, which map.css sets in a
+ * Markup for the travelling vehicle: the mode's Travelcho icon, which map.css sets in a
  * bubble in the mode colour. Side-view icons face right, matching `facesRight` in transport.ts.
  */
 export function vehicleSvg(mode: TransportMode): string {

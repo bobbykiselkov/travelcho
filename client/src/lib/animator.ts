@@ -309,7 +309,7 @@ export class TripAnimator {
     this.glyphEl.className = 'vehicle-glyph';
     this.vehicleEl.append(this.glyphEl);
     this.anchorEl.append(shadow, this.vehicleEl);
-    this.vehicle = new Marker({ element: this.anchorEl });
+    this.vehicle = new Marker({ element: this.anchorEl, opacityWhenCovered: 0 });
 
     // Timeline: camera to the leg → dwell at the start (and its card) → draw the leg → dwell
     // at arrival (and its card) → next leg … → flat overview of the whole trip.
