@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 /*
  * Icons that change shape into one another instead of swapping. Each is drawn from the same
  * points in both states and tweened between them (lib/motion `useTween`), so a change of mind
- * mid-way turns straight back. Sized and stroked like the Routescape set (24px grid, 1.75).
+ * mid-way turns straight back. Sized and stroked like the Travelcho set (24px grid, 1.75).
  */
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

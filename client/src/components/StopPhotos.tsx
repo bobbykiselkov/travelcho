@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ImagePlus, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Icon } from '@/components/routescape/Icon';
+import { Icon } from '@/components/travelcho/Icon';
 import { SPRING, reducedMotion } from '@/lib/motion';
 import { MAX_PHOTOS_PER_STOP } from '@/lib/photos';
 import { cn } from '@/lib/utils';

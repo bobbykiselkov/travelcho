@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GlassPanel } from '@/components/routescape/GlassPanel';
+import { GlassPanel } from '@/components/travelcho/GlassPanel';
 import { formatDay } from '@/lib/geo';
 import { photoAt } from '@/lib/story';
 import type { Stop } from '@/lib/types';

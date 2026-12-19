@@ -1,6 +1,6 @@
 /**
- * The Routescape icon set: 24px grid, 1.75px stroke, round caps and joins, drawn in currentColor.
- * Kept as plain data so React (`components/routescape/Icon`) and DOM markers (`iconMarkup`) share it.
+ * The Travelcho icon set: 24px grid, 1.75px stroke, round caps and joins, drawn in currentColor.
+ * Kept as plain data so React (`components/travelcho/Icon`) and DOM markers (`iconMarkup`) share it.
  */
 
 type Shape =

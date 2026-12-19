@@ -1,5 +1,5 @@
 import { Loader2 } from 'lucide-react';
-import { Icon } from '@/components/routescape/Icon';
+import { Icon } from '@/components/travelcho/Icon';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

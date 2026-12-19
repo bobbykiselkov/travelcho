@@ -1,4 +1,4 @@
-import type { Map as MlMap } from 'maplibre-gl';
+import { LngLat, type Map as MlMap } from 'maplibre-gl';
 import type { VehicleSnapshot } from './animator';
 import { ICONS, type IconName } from './icons';
 import type { Theme } from './theme';
@@ -51,11 +51,16 @@ export function videoStopPadding(format: VideoFormat) {
   return { ...VIDEO_PADDING, bottom: STOP_CARD_BOTTOM + photoH + 16 + 24 + 8 + 4 * 20 + 16 + 24 };
 }
 
-const FPS = 30;
-const BITS_PER_SECOND = 12_000_000;
+/** How far the map surface seen at a place's screen point may be from the place before it counts as hidden. */
+const COVERED_TOLERANCE_M = 20_000;
+
+const FPS = 60;
+const BITS_PER_SECOND = 20_000_000;
 
 /** MP4 where the browser can (Chrome, Edge, Safari), WebM otherwise (Firefox). */
 const TYPES: [mime: string, ext: string][] = [
+  // High profile, level 4.2: 1080p at 60 fps (level 4.0 stops at 30).
+  ['video/mp4;codecs=avc1.64002a', 'mp4'],
   ['video/mp4;codecs=avc1.640028', 'mp4'],
   ['video/mp4;codecs=avc1', 'mp4'],
   ['video/mp4', 'mp4'],
@@ -106,7 +111,7 @@ export interface RecorderOptions {
   theme: Theme;
   /** Read once per output frame. */
   scene: () => Scene;
-  /** The Routescape lockup, drawn small in the bottom-left corner. */
+  /** The Travelcho lockup, drawn small in the bottom-left corner. */
   logo?: HTMLImageElement | null;
 }
 
@@ -264,17 +269,29 @@ export class TripRecorder {
     for (const stop of scene.stops) {
       const p = this.map.project([stop.lng, stop.lat]);
       if (p.x < -60 || p.y < -60 || p.x > W + 60 || p.y > H + 60) continue;
+      if (this.covered(stop.lng, stop.lat, p)) continue;
       this.drawPin(p.x, p.y, stop, now, zoomedOut);
     }
     if (scene.vehicle) {
       const v = scene.vehicle;
       const p = this.map.project([v.lng, v.lat]);
-      this.drawVehicle(p.x, p.y, v, now);
+      if (!this.covered(v.lng, v.lat, p)) this.drawVehicle(p.x, p.y, v, now);
     }
     this.drawFooter();
     this.drawCard(scene.card, now);
     this.raf = requestAnimationFrame(this.compose);
   };
+
+  /**
+   * Whether a place is hidden behind the globe (or terrain), as the map's own markers are then
+   * (opacityWhenCovered: 0). MapLibre keeps its occlusion test internal, so: the map surface seen at
+   * the place's screen point should be the place itself; behind the globe it is somewhere else
+   * on the near side, or off the globe.
+   */
+  private covered(lng: number, lat: number, p: { x: number; y: number }): boolean {
+    const seen = this.map.unproject([p.x, p.y]);
+    return !Number.isFinite(seen.lat) || seen.distanceTo(new LngLat(lng, lat)) > COVERED_TOLERANCE_M;
+  }
 
   /** The space around the globe, as in `.map-sky` (map.css). */
   private drawSky(): void {
@@ -566,7 +583,7 @@ export class TripRecorder {
     ctx.restore();
   }
 
-  /** Attribution (required by the OpenStreetMap licence) and the Routescape lockup. */
+  /** Attribution (required by the OpenStreetMap licence) and the Travelcho lockup. */
   private drawFooter(): void {
     const { ctx, tk } = this;
     const { width: W, height: H } = this.format;
@@ -647,7 +664,7 @@ const PIN_PATH = new Path2D('M16 38.5S3 26.5 3 16a13 13 0 0 1 26 0c0 10.5-13 22.
 
 const iconPaths = new Map<string, Path2D>();
 
-/** A Routescape icon (lib/icons.ts) centred on the origin, in `color`. */
+/** A Travelcho icon (lib/icons.ts) centred on the origin, in `color`. */
 function drawIcon(ctx: CanvasRenderingContext2D, name: IconName, size: number, strokeWidth: number, color: string): void {
   ctx.save();
   const s = size / 24;
@@ -731,13 +748,13 @@ function mapAttribution(map: MlMap): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
-/** The Routescape lockup from the page, as an image with the theme's colours filled in. */
+/** The Travelcho lockup from the page, as an image with the theme's colours filled in. */
 export function logoImage(): Promise<HTMLImageElement | null> {
-  const svg = document.querySelector<SVGSVGElement>('svg[aria-label="Routescape"]');
+  const svg = document.querySelector<SVGSVGElement>('svg[aria-label="Travelcho"]');
   if (!svg) return Promise.resolve(null);
   // Serialize a large copy: the image is rasterized at its own size.
   const big = svg.cloneNode(true) as SVGSVGElement;
-  const ratio = Number(svg.getAttribute('width')) / Number(svg.getAttribute('height')) || 317 / 64;
+  const ratio = Number(svg.getAttribute('width')) / Number(svg.getAttribute('height')) || 275 / 64;
   big.setAttribute('height', '192');
   big.setAttribute('width', String(Math.round(192 * ratio)));
   const markup = new XMLSerializer()
@@ -752,7 +769,7 @@ export function logoImage(): Promise<HTMLImageElement | null> {
   });
 }
 
-/** A file name from the trip's ends, e.g. `routescape-lisbon-to-porto.mp4`. */
+/** A file name from the trip's ends, e.g. `travelcho-lisbon-to-porto.mp4`. */
 export function videoFileName(from: string, to: string, ext: string): string {
   const slug = (s: string) =>
     s
@@ -763,5 +780,5 @@ export function videoFileName(from: string, to: string, ext: string): string {
       .replace(/^-|-$/g, '')
       .slice(0, 32);
   const parts = [slug(from), slug(to)].filter(Boolean);
-  return `routescape${parts.length ? `-${parts.join('-to-')}` : ''}.${ext}`;
+  return `travelcho${parts.length ? `-${parts.join('-to-')}` : ''}.${ext}`;
 }

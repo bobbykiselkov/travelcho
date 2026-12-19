@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 /**
- * Routescape buttons: a slightly rounded rectangle (radius-md, 6px), 44px tall (36px only in dense toolbars). Side
+ * Travelcho buttons: a slightly rounded rectangle (radius-md, 6px), 44px tall (36px only in dense toolbars). Side
  * padding is optical (`optical-pad`, index.css): the top padding plus the line box's empty space above the capitals, and
  * an icon at either end sits as far from the side as from the top. Hover: solid fills drop to 90%, links thicken their underline and fade to 80%, ghost and outline fill with `accent`, glass takes
  * `glass-tint`. Pressed: squeezes to .97 and springs back, without overshoot (`pressable`, index.css). Disabled: 50%. Focus: the global 2px ring, 2px offset.

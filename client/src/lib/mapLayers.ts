@@ -4,7 +4,7 @@ import { modeColor, token } from './transport';
 import type { LatLng, TransportMode } from './types';
 
 /**
- * How each mode's line is drawn (Routescape "Map and routes"). Dash arrays are in units of the
+ * How each mode's line is drawn (Travelcho "Map and routes"). Dash arrays are in units of the
  * layer's own line width and can't be data-driven, so each style gets its own layer.
  */
 type Style = 'solid' | 'walk' | 'bike' | 'boat' | 'plane' | 'pending';

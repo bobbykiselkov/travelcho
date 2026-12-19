@@ -1,10 +1,11 @@
-import { Download, Loader2 } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { GlassPanel } from '@/components/routescape/GlassPanel';
+import { Icon } from '@/components/travelcho/Icon';
 import { ENABLE_3D } from '@/lib/features';
-import type { PlaybackView } from '@/lib/types';
+import { TRANSPORT } from '@/lib/transport';
+import type { PlaybackView, TransportMode } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { pickVideoType, VIDEO_FORMATS, videoSize, type VideoFormat } from '@/lib/videoExport';
 
@@ -45,7 +46,7 @@ export function ExportDialog({ view, speed, durationMs, onCancel, onStart }: {
         <DialogHeader className="gap-1">
           <DialogTitle>Make a video</DialogTitle>
           <DialogDescription>
-            Records your trip as it plays ({options}). It takes as long as playback, about {clock(durationMs)}.
+            Records your trip ({options}). It takes as long as playback, about {clock(durationMs)}.
           </DialogDescription>
         </DialogHeader>
 
@@ -106,11 +107,86 @@ export function ExportDialog({ view, speed, durationMs, onCancel, onStart }: {
   );
 }
 
-/** Floats above the recording frame: what is happening, the time so far, and a way out. */
-export function RecordingBar({ preparing, format, elapsed, onCancel }: {
+/** The vehicles that take turns going round the globe, one per lap. */
+const LOADER_MODES: TransportMode[] = ['car', 'train', 'boat', 'plane', 'bike', 'bus', 'walk'];
+
+const LOADER_LINES = [
+  'Packing the suitcases…',
+  'Checking the timetable…',
+  'Folding the maps…',
+  'Finding a window seat…',
+  'Fuelling up…',
+  'Asking for directions…',
+  'Buying postcards…',
+  'Charging the camera…',
+];
+
+/** One continent pattern, drawn twice side by side so it scrolls round the globe without a seam. */
+const LAND = (
+  <>
+    <path d="M10 26c6-8 18-9 24-3 4 4 1 10-5 11-4 1-5 6-10 6-7 0-12-8-9-14z" />
+    <path d="M44 12c7-3 15 0 16 6 1 5-5 7-9 6-5-1-11-7-7-12z" />
+    <path d="M52 44c8-4 20-2 22 6 2 7-4 14-11 16-5 1-6 8-11 8-6 0-7-7-5-12 2-4-3-6-3-10 0-3 4-6 8-8z" />
+    <path d="M14 62c4-3 10-2 11 2 1 4-3 7-7 6-4 0-6-5-4-8z" />
+  </>
+);
+
+/** A little globe with a vehicle going round it, ducking behind on the far side, a new one each lap. */
+function TripLoader() {
+  const [lap, setLap] = useState(0);
+  const mode = LOADER_MODES[lap % LOADER_MODES.length];
+  return (
+    <div className="trip-loader" aria-hidden="true">
+      <svg className="trip-loader-orbit" viewBox="0 0 200 140">
+        <ellipse cx={100} cy={70} rx={92} ry={28} />
+      </svg>
+      <div className="trip-loader-globe">
+        <svg viewBox="0 0 88 88" className="trip-loader-land">
+          <g>{LAND}</g>
+          <g transform="translate(88 0)">{LAND}</g>
+        </svg>
+      </div>
+      <svg className="trip-loader-orbit trip-loader-orbit-front" viewBox="0 0 200 140">
+        <path d="M8 70a92 28 0 0 0 184 0" />
+      </svg>
+      {/* A lap starts behind the globe, so the vehicle changes out of sight. */}
+      <div className="trip-loader-rider" onAnimationIteration={(e) => e.target === e.currentTarget && setLap((n) => n + 1)}>
+        <div className="trip-loader-turn">
+          <span className="trip-loader-bubble" style={{ '--c': TRANSPORT[mode].color } as React.CSSProperties}>
+            <Icon name={mode} size={18} style={mode === 'plane' ? { rotate: '90deg' } : undefined} />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** A new playful line every few seconds, while the video is being made. */
+function LoaderLine() {
+  const [i, setI] = useState(() => Math.floor(Math.random() * LOADER_LINES.length));
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % LOADER_LINES.length), 2600);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <p className="body-sm h-5 text-muted-foreground" aria-hidden="true">
+      <span key={i} className="loader-line inline-block">
+        {LOADER_LINES[i]}
+      </span>
+    </p>
+  );
+}
+
+/**
+ * Covers the map while it records. The recorder captures the map as it renders, so playback still
+ * runs underneath in real time; this hides it and shows how far along the video is.
+ */
+export function ExportProgress({ preparing, format, elapsed, totalMs, onCancel }: {
   preparing: boolean;
   format: VideoFormat;
   elapsed: () => number;
+  /** How long the video will be, for the progress bar. */
+  totalMs: number;
   onCancel: () => void;
 }) {
   const [, tick] = useState(0);
@@ -124,34 +200,35 @@ export function RecordingBar({ preparing, format, elapsed, onCancel }: {
     return () => window.removeEventListener('keydown', onKey);
   }, [onCancel]);
   const f = VIDEO_FORMATS[format];
+  const done = preparing ? 0 : Math.min(1, elapsed() / Math.max(1, totalMs));
+  const left = preparing ? totalMs : Math.max(0, totalMs - elapsed());
 
   return (
-    <GlassPanel
-      padding="none"
-      role="status"
-      aria-live="polite"
-      // Cancel sits 6px + 1px border in: concentric corners.
-      className="absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-xl py-1.5 pr-1.5 pl-4 [--inner-radius:max(calc(var(--radius-xl)-7px),calc(var(--radius-xl)/2))]"
-    >
-      {preparing ? (
-        <>
-          <Loader2 strokeWidth={1.75} className="size-4 animate-spin text-muted-foreground" />
-          <span className="label">Loading the map…</span>
-        </>
-      ) : (
-        <>
-          <span className="size-2.5 animate-pulse rounded-full bg-[#e5484d]" aria-hidden="true" />
-          <span className="label">Recording</span>
-          <span className="data-sm text-muted-foreground">{clock(elapsed())}</span>
-        </>
-      )}
-      <span className="data-sm text-muted-foreground max-sm:hidden">
-        {f.label} {f.ratio}
-      </span>
-      <Button variant="ghost" size="sm" className="rounded-(--inner-radius)" onClick={onCancel}>
-        Cancel
-      </Button>
-    </GlassPanel>
+    <div className="absolute inset-0 z-20 flex items-center justify-center bg-background p-6">
+      <div role="status" aria-live="polite" className="flex w-full max-w-[22rem] flex-col items-center gap-4 text-center">
+        <TripLoader />
+        <div className="flex flex-col gap-1">
+          <p className="label text-[15px]">Preparing your video…</p>
+          <LoaderLine />
+        </div>
+        <div
+          className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-label="Video progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(done * 100)}
+        >
+          <div className="h-full rounded-full bg-brand transition-[width] duration-300 ease-linear" style={{ width: `${done * 100}%` }} />
+        </div>
+        <p className="data-sm text-muted-foreground">
+          {f.label} {f.ratio} · about {clock(left)} left · keep this tab open and in front
+        </p>
+        <Button variant="ghost" size="sm" onClick={onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </div>
   );
 }
 

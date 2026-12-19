@@ -1,5 +1,5 @@
 /* Map markers are plain DOM elements handed to MapLibre, so they are styled here rather
-   than with Tailwind classes in JSX. Every colour is a Routescape token. */
+   than with Tailwind classes in JSX. Every colour is a Travelcho token. */
 
 .maplibregl-map {
   font-family: var(--font-sans);
@@ -407,4 +407,122 @@
 }
 [data-theme='dark'] .map-sky {
   background: var(--background);
+}
+
+/* Behind the globe (or a mountain): markers are hidden (opacityWhenCovered: 0), so not clickable either. */
+.maplibregl-marker-covered {
+  pointer-events: none;
+}
+
+/* ---- The wait while a video is made (VideoExport's TripLoader): a vehicle round a spinning globe ---- */
+.trip-loader {
+  position: relative;
+  width: 200px;
+  height: 140px;
+}
+.trip-loader-orbit {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.trip-loader-orbit-front {
+  z-index: 3;
+}
+.trip-loader-globe {
+  position: absolute;
+  z-index: 2;
+  left: 56px;
+  top: 26px;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--foreground);
+  background: color-mix(in oklch, var(--mode-boat) 45%, var(--card));
+  box-shadow: var(--shadow-glass);
+}
+/* Light from the top left, the far side in shade. */
+.trip-loader-globe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffffff59, transparent 45%, #00000033 100%);
+}
+.trip-loader-land {
+  width: 176px;
+  height: 88px;
+  fill: var(--brand);
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+/* Rides the orbit: a lap starts at the back, comes round the left to the front, goes behind on the right. */
+.trip-loader-rider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* At rest (reduced motion): in front of the globe, at the bottom of the orbit. */
+  z-index: 4;
+  offset-path: path('M100 42A92 28 0 1 0 100 98A92 28 0 1 0 100 42');
+  offset-distance: 50%;
+  offset-rotate: 0deg;
+}
+.trip-loader-bubble {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--mode-foreground);
+  border: 3px solid var(--mode-foreground);
+  box-shadow: var(--shadow-glass);
+}
+.loader-line {
+  animation: loader-line 0.4s var(--ease-route, ease-out) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trip-loader-land {
+    animation: globe-spin 7s linear infinite;
+  }
+  .trip-loader-rider {
+    animation: loader-orbit 3.2s linear infinite;
+  }
+  /* Smaller and turned round (heading left) on the far side, full size heading right in front. */
+  .trip-loader-turn {
+    animation: loader-turn 3.2s ease-in-out infinite;
+  }
+  .trip-loader-bubble {
+    animation: vehicle-drive 0.5s ease-in-out infinite;
+  }
+}
+
+@keyframes globe-spin {
+  to { transform: translateX(-88px); }
+}
+@keyframes loader-orbit {
+  0% { offset-distance: 0%; z-index: 1; }
+  24.9% { z-index: 1; }
+  25% { z-index: 4; }
+  74.9% { z-index: 4; }
+  75% { z-index: 1; }
+  100% { offset-distance: 100%; z-index: 1; }
+}
+@keyframes loader-turn {
+  0%, 100% { transform: scale(-0.7, 0.7); opacity: 0.75; }
+  20% { transform: scale(-0.8, 0.8); opacity: 0.9; }
+  30% { transform: scale(0.8, 0.8); opacity: 1; }
+  50% { transform: scale(1, 1); }
+  70% { transform: scale(0.8, 0.8); opacity: 1; }
+  80% { transform: scale(-0.8, 0.8); opacity: 0.9; }
+}
+@keyframes loader-line {
+  from { opacity: 0; transform: translateY(4px); }
 }

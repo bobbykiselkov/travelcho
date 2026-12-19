@@ -73,7 +73,7 @@ const STORYBOOK = {
 const palette = () => (document.documentElement.dataset.theme === 'dark' ? tokenPalette() : STORYBOOK);
 
 /**
- * Dark theme: the Routescape `map-*` tokens: quiet land, soft water and parks, plain roads and
+ * Dark theme: the Travelcho `map-*` tokens: quiet land, soft water and parks, plain roads and
  * labels in `map-label`. Everything else is mixed from those.
  */
 function tokenPalette(): typeof STORYBOOK {

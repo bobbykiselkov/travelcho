@@ -1,14 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* Routescape design tokens: colours (light + [data-theme="dark"]), spacing, radii, type, Sansation @font-face. */
+/* Travelcho design tokens: colours (light + [data-theme="dark"]), spacing, radii, type, Sansation @font-face. */
 @import "./styles/tokens.css";
 @import "./map.css";
 
 @custom-variant dark (&:is([data-theme="dark"] *));
 
 /*
- * Tighter corners than Routescape's defaults (8/12/16/24/32px). Overridden here rather than in
+ * Tighter corners than Travelcho's defaults (8/12/16/24/32px). Overridden here rather than in
  * tokens.css, which stays a verbatim copy of the design-system package. Chips and badges stay pills.
  */
 :root {

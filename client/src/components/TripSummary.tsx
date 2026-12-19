@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Icon } from '@/components/routescape/Icon';
+import { Icon } from '@/components/travelcho/Icon';
 import { Badge } from '@/components/ui/badge';
 import { formatDuration, formatKm } from '@/lib/geo';
 import { useCountUp } from '@/lib/motion';
